@@ -5,10 +5,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Dueno } from '../duenos/entities/dueno.entity.js';
 import { Notificaciones } from './entities/notificacione.entity.js';
 import { Cita } from '../citas/entities/cita.entity.js';
+import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
   controllers: [NotificacionesController],
   providers: [NotificacionesService],
-  imports:[TypeOrmModule.forFeature([Dueno,Notificaciones,Cita])]
+  imports:[AuthModule,TypeOrmModule.forFeature([Dueno,Notificaciones,Cita])]
 })
 export class NotificacionesModule {}

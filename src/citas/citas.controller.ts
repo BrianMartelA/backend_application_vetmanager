@@ -43,12 +43,23 @@ export class CitasController {
 
   @Get(':negocioId')
   findAll(
-    @Req() req: AuthenticatedRequest,    @Query('fechaInicio') fechaInicio: string,
+    @Req() req: AuthenticatedRequest,
+    @Query('fechaInicio') fechaInicio: string,
     @Query('fechaFin') fechaFin: string,
   ) {
     return this.citasService.findAll(req.user.negocioId, fechaInicio, fechaFin);
   }
 
+  @Get('mascota/:id_mascota')
+  findAllCitasMascotas(
+    @Req() req: AuthenticatedRequest,
+    @Param('id_mascota', ParseIntPipe) idMascota: number,
+  ) {
+    return this.citasService.findAllCitasMascotas(
+      req.user.negocioId,
+      idMascota,
+    );
+  }
   @Get(':negocioId/detalle/:id')
   findOne(
     @Param('negocioId', ParseIntPipe) negocioId: number,

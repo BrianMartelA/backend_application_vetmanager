@@ -80,12 +80,31 @@ export class CitasService {
   }
 
   async findAllCitas(negocioId: number) {
-
     const negocio = await this.negocioRepository.findOneBy({ negocioId });
     if (!negocio) {
-      throw new NotFoundException("Negocio no encontrado");
+      throw new NotFoundException('Negocio no encontrado');
     }
-    return this.citaRepository.find({where:{negocio:{negocioId}},
+    return this.citaRepository.find({
+      where: { negocio: { negocioId } },
+      relations: { dueno: true, mascota: true },
+    });
+  }
+
+  async findAllCitasMascotas(negocioId: number, id_mascota: number) {
+    const mascota = await this.mascotaRepository.findOne({
+    where: {
+      id_mascota,
+      dueno: {
+        negocio: { negocioId },
+      },
+    },
+  });
+
+  if (!mascota) {
+    throw new NotFoundException('Mascota no encontrada en este negocio');
+  }    
+  return this.citaRepository.find({
+      where: { negocio: { negocioId }, mascota: { id_mascota } },
       relations: { dueno: true, mascota: true },
     });
   }
@@ -137,8 +156,6 @@ export class CitasService {
       id_cita: cita.id_cita,
     });
 
-    return `Se eliminó la cita para ${cita.dueno?.nombre_completo??'Un dueño eliminado'}`;
+    return `Se eliminó la cita para ${cita.dueno?.nombre_completo ?? 'Un dueño eliminado'}`;
   }
-
-  
 }
