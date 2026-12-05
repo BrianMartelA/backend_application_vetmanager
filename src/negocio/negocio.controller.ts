@@ -1,9 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { NegocioService } from './negocio.service.js';
 import { CreateNegocioDto } from './dto/create-negocio.dto.js';
 import { UpdateNegocioDto } from './dto/update-negocio.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-guard.auth.js';
 
 @Controller('negocio')
+@UseGuards(JwtAuthGuard)
 export class NegocioController {
   constructor(private readonly negocioService: NegocioService) {}
 

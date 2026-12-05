@@ -2,8 +2,11 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseIntPipe 
 import { NotificacionesService } from './notificaciones.service.js';
 import { CreateNotificacioneDto } from './dto/create-notificacione.dto.js';
 import { UpdateNotificacioneDto } from './dto/update-notificacione.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-guard.auth.js';
 
 @Controller('notificaciones')
+@UseGuards(JwtAuthGuard)
 export class NotificacionesController {
   constructor(private readonly notificacionesService: NotificacionesService) {}
 
