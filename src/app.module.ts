@@ -64,7 +64,7 @@ import { BoletaItem } from './boletas/entities/boleta-item.entity.js';
         Storage,
         BoletaItem
       ],
-      synchronize: true,
+      synchronize: false,
       ssl: process.env.DB_SSL_REJECT_UNAUTHORIZED == 'true',
       extra: {
         ssl:

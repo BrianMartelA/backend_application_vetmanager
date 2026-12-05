@@ -4,11 +4,12 @@ import { NegocioController } from './negocio.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Negocio } from './entities/negocio.entity.js';
 import { Entity } from 'typeorm';
+import { AuthModule } from '../auth/auth.module.js';
 
 @Entity()
 @Module({
   controllers: [NegocioController],
   providers: [NegocioService],
-  imports:[TypeOrmModule.forFeature([Negocio])]
+  imports:[AuthModule,TypeOrmModule.forFeature([Negocio])]
 })
 export class NegocioModule {}

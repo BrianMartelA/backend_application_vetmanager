@@ -2,8 +2,11 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestj
 import { EspeciesService } from './especies.service.js';
 import { CreateEspecyDto } from './dto/create-especy.dto.js';
 import { UpdateEspecyDto } from './dto/update-especy.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-guard.auth.js';
 
 @Controller('especies')
+@UseGuards(JwtAuthGuard)
 export class EspeciesController {
   constructor(private readonly especiesService: EspeciesService) {}
 

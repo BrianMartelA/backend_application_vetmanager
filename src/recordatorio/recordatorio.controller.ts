@@ -2,8 +2,11 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { RecordatorioService } from './recordatorio.service.js';
 import { CreateRecordatorioDto } from './dto/create-recordatorio.dto.js';
 import { UpdateRecordatorioDto } from './dto/update-recordatorio.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-guard.auth.js';
 
 @Controller('recordatorio')
+@UseGuards(JwtAuthGuard)
 export class RecordatorioController {
   constructor(private readonly recordatorioService: RecordatorioService) {}
 
