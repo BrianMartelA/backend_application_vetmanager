@@ -23,7 +23,9 @@ export class CreateContactoEmergenciaDto {
   @Transform(({ value }) => value?.trim())
   nom_mascota: string;
 
+  @IsString()
+  @IsNotEmpty()
+  estado:string;
   @IsBoolean()
-  aceptado:boolean;
-
+  aceptado: boolean;
 }
