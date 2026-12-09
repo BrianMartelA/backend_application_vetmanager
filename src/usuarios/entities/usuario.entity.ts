@@ -6,6 +6,7 @@ import {
 } from 'typeorm';
 import { RecetasMedica } from '../../recetas_medicas/entities/recetas_medica.entity.js';
 import type { Relation } from 'typeorm';
+import { PlantillaReceta } from '../../plantilla_receta/entities/plantilla_receta.entity.js';
 
 @Entity({ name: 'usuario' })
 export class Usuario {
@@ -46,4 +47,6 @@ export class Usuario {
 
   @OneToMany(()=>RecetasMedica,(recetaMedica)=>recetaMedica.usuario)
   recetaMedica:Relation<RecetasMedica[]>
+  @OneToMany(()=>PlantillaReceta,(plantillaReceta)=>plantillaReceta.usuario)
+  plantillaReceta:Relation<PlantillaReceta[]>
 }
