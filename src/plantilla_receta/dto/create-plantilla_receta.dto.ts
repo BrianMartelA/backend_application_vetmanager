@@ -1,9 +1,4 @@
-import {
-  IsBoolean,
-  IsNotEmpty,
-  IsNumber,
-  IsString,
-} from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class CreatePlantillaRecetaDto {
   @IsString()
@@ -11,26 +6,22 @@ export class CreatePlantillaRecetaDto {
   nombre: string;
 
   @IsString()
-  @IsNotEmpty()
   dosis: string;
 
   @IsString()
-  @IsNotEmpty()
   frecuencia: string;
 
   @IsString()
-  @IsNotEmpty()
   duracion: string;
 
   @IsString()
-  @IsNotEmpty()
   unidad_duracion: string;
 
   @IsString()
-  @IsNotEmpty()
   instrucciones: string;
 
   @IsNumber()
+  @IsNotEmpty()
   precio: number;
 
   @IsBoolean()
