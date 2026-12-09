@@ -28,9 +28,14 @@ export class VacunasService {
     return this.vacunaRepository.save(vacuna);
   }
 
-  findAll() {
-    return this.vacunaRepository.find({ relations: { especy: true } });
+  findAll(id_especie: number) {
+    return this.vacunaRepository.find({where: {
+      especy: { id_especie },
+    }, relations: { especy: true } });
   }
+
+
+  
 
   findOne(id: number) {
     return this.vacunaRepository.find({

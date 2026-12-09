@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, ParseIntPipe } from '@nestjs/common';
 import { VacunasService } from './vacunas.service.js';
 import { CreateVacunaDto } from './dto/create-vacuna.dto.js';
 import { UpdateVacunaDto } from './dto/update-vacuna.dto.js';
@@ -14,9 +14,9 @@ export class VacunasController {
     return this.vacunasService.create(createVacunaDto);
   }
 
-  @Get()
-  findAll() {
-    return this.vacunasService.findAll();
+  @Get('especie/:id')
+  findAll(@Param('id', ParseIntPipe) id: number) {
+    return this.vacunasService.findAll(id);
   }
 
   @Get(':id')
