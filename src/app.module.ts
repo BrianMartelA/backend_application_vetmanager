@@ -67,7 +67,7 @@ import { PlantillaReceta } from './plantilla_receta/entities/plantilla_receta.en
         BoletaItem,
         PlantillaReceta
       ],
-      synchronize: false,
+      synchronize: true,
       ssl: process.env.DB_SSL_REJECT_UNAUTHORIZED == 'true',
       extra: {
         ssl:
