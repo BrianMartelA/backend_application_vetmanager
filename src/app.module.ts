@@ -35,6 +35,8 @@ import { Storage } from './storage/entities/storage.entity.js';
 import { StorageModule } from './storage/storage.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { BoletaItem } from './boletas/entities/boleta-item.entity.js';
+import { PlantillaRecetaModule } from './plantilla_receta/plantilla_receta.module.js';
+import { PlantillaReceta } from './plantilla_receta/entities/plantilla_receta.entity.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -62,7 +64,8 @@ import { BoletaItem } from './boletas/entities/boleta-item.entity.js';
         Usuario,
         RecetasMedica,
         Storage,
-        BoletaItem
+        BoletaItem,
+        PlantillaReceta
       ],
       synchronize: false,
       ssl: process.env.DB_SSL_REJECT_UNAUTHORIZED == 'true',
@@ -91,6 +94,7 @@ import { BoletaItem } from './boletas/entities/boleta-item.entity.js';
     RecetasMedicasModule,
     EmailModule,
     StorageModule,
+    PlantillaRecetaModule,
   ],
   controllers: [AppController],
   providers: [AppService],
